@@ -152,6 +152,7 @@ export function RegisterForm() {
         >
           {(field) => (
             <Input
+              {...form.register("name")}
               {...field}
               type="text"
               autoComplete="name"
@@ -169,6 +170,7 @@ export function RegisterForm() {
         >
           {(field) => (
             <Input
+              {...form.register("email")}
               {...field}
               type="email"
               autoComplete="email"
@@ -183,11 +185,12 @@ export function RegisterForm() {
           label="Password"
           name="password"
           required
-          description="At least 8 characters, including a letter and a number."
+          description="At least 6 characters, with an uppercase and a lowercase letter."
           error={errors.password?.message}
         >
           {(field) => (
             <Input
+              {...form.register("password")}
               {...field}
               type="password"
               autoComplete="new-password"
@@ -205,6 +208,7 @@ export function RegisterForm() {
         >
           {(field) => (
             <Input
+              {...form.register("confirmPassword")}
               {...field}
               type="password"
               autoComplete="new-password"

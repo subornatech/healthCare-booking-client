@@ -95,3 +95,29 @@ export function useCanAccessRoute(pathname: string): boolean {
   const { role } = useSessionContext();
   return canAccessRoute(role, pathname);
 }
+
+/**
+ * Keeps a role out of another role's dashboard route (e.g. an Operator with a
+ * stale `?next=/dashboard/patient` link). Navigation-only guard — the Express
+ * API remains the authorization boundary for data.
+ */
+export function RequireRouteAccess({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const { role, isPending } = useSessionContext();
+  const allowed = canAccessRoute(role, pathname);
+
+  useEffect(() => {
+    if (isPending || allowed) return;
+    router.replace(getRoleHomeRoute(role));
+  }, [allowed, isPending, pathname, role, router]);
+
+  if (isPending) return <AccessPending label="Loading your workspace…" />;
+  if (!allowed) return null;
+
+  return <>{children}</>;
+}

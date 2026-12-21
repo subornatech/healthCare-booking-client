@@ -81,6 +81,7 @@ export function LoginForm() {
         >
           {(field) => (
             <Input
+              {...form.register("email")}
               {...field}
               type="email"
               autoComplete="email"
@@ -99,6 +100,7 @@ export function LoginForm() {
         >
           {(field) => (
             <Input
+              {...form.register("password")}
               {...field}
               type="password"
               autoComplete="current-password"

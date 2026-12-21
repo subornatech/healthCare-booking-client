@@ -1,11 +1,15 @@
 import type { LucideIcon } from "lucide-react";
 import {
+  Building,
   CalendarDays,
   ChartNoAxesCombined,
   HeartPulse,
+  House,
   LayoutDashboard,
+  ListChecks,
   Settings,
   ShieldCheck,
+  Sparkles,
   Stethoscope,
   Users,
 } from "lucide-react";
@@ -43,6 +47,45 @@ export const publicNavigation: NavItem[] = [
     href: "/contact",
     description: "Talk to our team",
     icon: Settings,
+  },
+];
+
+/**
+ * Primary marketing navigation rendered by the public header.
+ *
+ * Every destination is a real section on the landing page, so the links work
+ * without introducing placeholder pages. Each section carries a matching id.
+ */
+export const mainNavigation: NavItem[] = [
+  {
+    label: "Home",
+    href: "/",
+    description: "CareSync overview",
+    icon: House,
+  },
+  {
+    label: "Find Specialists",
+    href: "/#specialists",
+    description: "Search verified clinicians",
+    icon: Stethoscope,
+  },
+  {
+    label: "Clinics & Departments",
+    href: "/#clinics",
+    description: "Explore care teams",
+    icon: Building,
+  },
+  {
+    label: "How It Works",
+    href: "/#how-it-works",
+    description: "From search to follow-up",
+    icon: ListChecks,
+  },
+  {
+    label: "AI Health Assistant",
+    href: "/#ai-assistant",
+    description: "Prepare for every visit",
+    icon: Sparkles,
   },
 ];
 

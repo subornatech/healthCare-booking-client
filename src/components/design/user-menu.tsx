@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LogOut, Settings, ShieldCheck, UserRound } from "lucide-react";
+import { CalendarDays, LogOut, Settings, UserRound, UsersRound } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -70,6 +70,27 @@ export function UserMenu({ className }: { className?: string }) {
 
   const displayName = user.name || user.email || "Account";
 
+  // Presentation only: the Express API still authorizes every request.
+  const workspaceLink =
+    role === "OPERATOR"
+      ? {
+          href: "/dashboard/operator/appointments",
+          label: "Schedule Queue",
+          icon: CalendarDays,
+        }
+      : role === "ADMIN"
+        ? {
+            href: "/dashboard/admin/users",
+            label: "Manage Users",
+            icon: UsersRound,
+          }
+        : {
+            href: "/dashboard/patient/appointments",
+            label: "My Appointments",
+            icon: CalendarDays,
+          };
+  const WorkspaceIcon = workspaceLink.icon;
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -79,15 +100,22 @@ export function UserMenu({ className }: { className?: string }) {
           className={className}
           aria-label="Open account menu"
         >
-          <Avatar className="size-7">
+          <Avatar className="size-7 ring-2 ring-teal-500/20">
             <AvatarImage src={user.image ?? undefined} alt="" />
-            <AvatarFallback className="bg-primary/10 text-xs text-primary">
+            <AvatarFallback className="bg-gradient-to-br from-teal-600 to-emerald-500 text-xs text-white">
               {initials(displayName)}
             </AvatarFallback>
           </Avatar>
-          <span className="hidden max-w-28 truncate text-sm md:inline">
+          <span className="hidden max-w-16 truncate text-sm md:inline xl:max-w-28">
             {displayName}
           </span>
+          {role && (
+            <RoleBadge
+              role={role}
+              icon={false}
+              className="hidden px-1.5 py-0 text-[11px] lg:inline-flex"
+            />
+          )}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">
@@ -106,19 +134,17 @@ export function UserMenu({ className }: { className?: string }) {
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link href="/settings">
-            <Settings aria-hidden="true" />
-            Settings
+          <Link href={workspaceLink.href}>
+            <WorkspaceIcon aria-hidden="true" />
+            {workspaceLink.label}
           </Link>
         </DropdownMenuItem>
-        {role === "ADMIN" && (
-          <DropdownMenuItem asChild>
-            <Link href="/dashboard/admin">
-              <ShieldCheck aria-hidden="true" />
-              Admin console
-            </Link>
-          </DropdownMenuItem>
-        )}
+        <DropdownMenuItem asChild>
+          <Link href="/settings">
+            <Settings aria-hidden="true" />
+            Profile Settings
+          </Link>
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
           variant="destructive"

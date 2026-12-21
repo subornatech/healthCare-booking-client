@@ -222,6 +222,8 @@
 
   html {
     @apply scroll-smooth;
+    /* Offset in-page anchors so they clear the sticky public header. */
+    scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }

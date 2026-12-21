@@ -1,4 +1,7 @@
-import { RequireAuth } from "@/features/auth/session/guards";
+import {
+  RequireAuth,
+  RequireRouteAccess,
+} from "@/features/auth/session/guards";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 
 /**
@@ -14,7 +17,9 @@ export default function DashboardLayout({
 }) {
   return (
     <RequireAuth>
-      <DashboardShell>{children}</DashboardShell>
+      <RequireRouteAccess>
+        <DashboardShell>{children}</DashboardShell>
+      </RequireRouteAccess>
     </RequireAuth>
   );
 }

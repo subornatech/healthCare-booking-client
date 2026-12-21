@@ -197,7 +197,8 @@ export default function HomePage() {
             {features.map((feature) => (
               <article
                 key={feature.title}
-                className="surface-card card-hover p-5"
+                id={feature.title === "AI visit companion" ? "ai-assistant" : undefined}
+                className="surface-card card-hover scroll-mt-24 p-5"
               >
                 <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <feature.icon className="size-5" aria-hidden="true" />
@@ -215,7 +216,7 @@ export default function HomePage() {
       </Section>
 
       {/* How it works */}
-      <Section>
+      <Section id="how-it-works" className="scroll-mt-24">
         <Container className="space-y-10">
           <div className="mx-auto max-w-2xl space-y-3 text-center">
             <Badge variant="outline">How it works</Badge>
@@ -226,7 +227,11 @@ export default function HomePage() {
 
           <ol className="grid gap-6 md:grid-cols-3">
             {steps.map((item) => (
-              <li key={item.step} className="space-y-3">
+              <li
+                key={item.step}
+                id={item.step === "01" ? "specialists" : undefined}
+                className="scroll-mt-24 space-y-3"
+              >
                 <span className="font-heading text-sm font-semibold text-primary">
                   {item.step}
                 </span>
@@ -244,7 +249,7 @@ export default function HomePage() {
       </Section>
 
       {/* Roles */}
-      <Section className="border-t bg-muted/20">
+      <Section id="clinics" className="scroll-mt-24 border-t bg-muted/20">
         <Container className="space-y-10">
           <div className="mx-auto max-w-2xl space-y-3 text-center">
             <Badge variant="outline">Who it&apos;s for</Badge>
