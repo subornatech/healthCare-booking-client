@@ -106,3 +106,95 @@ export type ChatMessage = {
   content: string;
   createdAt: string;
 };
+
+/** Verified doctor catalogue entry returned by `GET /operators`. */
+export type Doctor = {
+  _id: string;
+  userId: string;
+  operatorType: "Doctor" | "Clinic";
+  name: string;
+  email?: string;
+  phone?: string;
+  profileImage?: string;
+  bio?: string;
+  address?: string;
+  city: string;
+  country?: string;
+  department?: string | { _id: string; name: string; slug: string } | null;
+  specialization?: string;
+  experience?: number;
+  consultationFee?: number;
+  modes?: string[];
+  /** Clinic services (present on verified clinic operators). */
+  services?: string[];
+  isVerified?: boolean;
+  isActive?: boolean;
+  ratingAverage?: number;
+  ratingCount?: number;
+  createdAt?: string;
+  updatedAt?: string;
+};
+
+/** Active medical department returned by `GET /departments`. */
+export type Department = {
+  _id: string;
+  name: string;
+  slug: string;
+  description?: string;
+  isActive?: boolean;
+  displayOrder?: number;
+  doctorCount?: number;
+};
+
+/** Public patient testimonial returned by `GET /reviews/featured`. */
+export type FeaturedReview = {
+  _id: string;
+  rating: number;
+  comment: string;
+  createdAt?: string;
+  patient?: { _id?: string; name?: string; image?: string } | null;
+  operator?: {
+    _id?: string;
+    name?: string;
+    specialization?: string;
+    profileImage?: string;
+    operatorType?: string;
+  } | null;
+};
+
+/** Live, database-derived homepage figures from `GET /statistics/public`. */
+export type PublicStatistics = {
+  consultations: number;
+  verifiedDoctors: number;
+  clinics: number;
+  departments: number;
+  averageRating: number;
+  satisfactionRate: number;
+  reviewCount: number;
+};
+
+/** Support ticket confirmation returned by `POST /support-tickets`. */
+export type SupportTicketResult = {
+  _id: string;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  reference?: string;
+  status: "Open" | "Answered" | "Closed";
+  createdAt?: string;
+};
+
+/** Authenticated user's profile returned by `GET /users/me`. */
+export type UserProfile = {
+  _id: string;
+  name: string;
+  email: string;
+  role: AppRole;
+  image?: string;
+  phone?: string;
+  bio?: string;
+  emailVerified?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+};

@@ -28,6 +28,17 @@ export const queryKeys = {
     detail: (id: string) => rootKey("clinics", "detail", id),
     bySlug: (slug: string) => rootKey("clinics", "slug", slug),
   },
+  departments: {
+    all: () => rootKey("departments", "all"),
+  },
+  home: {
+    featuredDoctors: () => rootKey("home", "featured-doctors"),
+    featuredReviews: () => rootKey("home", "featured-reviews"),
+    statistics: () => rootKey("home", "statistics"),
+  },
+  profile: {
+    me: () => rootKey("profile", "me"),
+  },
   appointments: {
     mine: (filters: Record<string, QueryKeyPart> = {}) =>
       rootKey("appointments", "mine", filters),

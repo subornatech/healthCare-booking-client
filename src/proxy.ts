@@ -19,7 +19,14 @@ const SESSION_COOKIE_CANDIDATES = [
   "__Secure-better-auth.session_token",
 ].filter(Boolean) as string[];
 
-const PROTECTED_PREFIXES = ["/dashboard", "/settings"];
+const PROTECTED_PREFIXES = [
+  "/dashboard",
+  "/profile",
+  "/settings",
+  "/patient",
+  "/operator",
+  "/admin",
+];
 
 function isProtectedPath(pathname: string): boolean {
   return PROTECTED_PREFIXES.some(
@@ -49,5 +56,15 @@ export function proxy(request: NextRequest): NextResponse {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/settings/:path*", "/dashboard", "/settings"],
+  matcher: [
+    "/dashboard/:path*",
+    "/profile/:path*",
+    "/settings/:path*",
+    "/patient/:path*",
+    "/operator/:path*",
+    "/admin/:path*",
+    "/dashboard",
+    "/profile",
+    "/settings",
+  ],
 };

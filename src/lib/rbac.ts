@@ -22,17 +22,48 @@ export const ROLE_DESCRIPTIONS: Record<AppRole, string> = {
 
 /** Landing route for each role after sign-in. */
 export const ROLE_HOME_ROUTES: Record<AppRole, string> = {
-  USER: "/dashboard/patient",
-  OPERATOR: "/dashboard/operator",
-  ADMIN: "/dashboard/admin",
+  USER: "/patient/dashboard",
+  OPERATOR: "/operator/dashboard",
+  ADMIN: "/admin/dashboard",
 };
 
 /** Prefixes each role is allowed to *navigate* to in the UI. */
 const ROLE_ROUTE_PREFIXES: Record<AppRole, readonly string[]> = {
-  USER: ["/dashboard/patient", "/account", "/settings"],
-  OPERATOR: ["/dashboard/operator", "/account", "/settings"],
-  ADMIN: ["/dashboard/admin", "/dashboard/operator", "/dashboard/patient", "/account", "/settings"],
+  USER: ["/patient", "/dashboard/patient", "/account", "/profile", "/dashboard/profile", "/settings"],
+  OPERATOR: ["/operator", "/dashboard/operator", "/account", "/profile", "/dashboard/profile", "/settings"],
+  ADMIN: [
+    "/admin",
+    "/operator",
+    "/patient",
+    "/dashboard/admin",
+    "/dashboard/operator",
+    "/dashboard/patient",
+    "/account",
+    "/profile",
+    "/dashboard/profile",
+    "/settings",
+  ],
 };
+
+/**
+ * Legacy `/dashboard/*` routes kept alive for existing deep links. Each maps
+ * from the canonical role route to its original dashboard path.
+ */
+export const ROLE_ROUTE_ALIASES: Readonly<Record<string, string>> = {
+  "/patient/dashboard": "/dashboard/patient",
+  "/patient/appointments": "/dashboard/patient/appointments",
+  "/operator/dashboard": "/dashboard/operator",
+  "/operator/schedule": "/dashboard/operator/appointments",
+  "/admin/dashboard": "/dashboard/admin",
+  "/admin/users": "/dashboard/admin/users",
+};
+
+/** Active-state probe for sidebar links, including legacy alias routes. */
+export function isRouteActive(pathname: string, href: string): boolean {
+  if (pathname === href || pathname.startsWith(`${href}/`)) return true;
+  const alias = ROLE_ROUTE_ALIASES[href];
+  return alias ? pathname === alias : false;
+}
 
 export function isAppRole(value: unknown): value is AppRole {
   return (

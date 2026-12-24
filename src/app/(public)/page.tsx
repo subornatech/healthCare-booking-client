@@ -14,6 +14,12 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Container, Section } from "@/components/design/container";
 import { siteConfig } from "@/config/site";
+import { HomeHero } from "@/features/home/components/home-hero";
+import { FeaturedDoctors } from "@/features/home/components/featured-doctors";
+import { DepartmentsSection } from "@/features/home/components/departments-section";
+import { HowItWorks } from "@/features/home/components/how-it-works";
+import { TrustMetrics } from "@/features/home/components/trust-metrics";
+import { Testimonials } from "@/features/home/components/testimonials";
 
 export const metadata: Metadata = {
   title: `${siteConfig.name} — ${siteConfig.tagline}`,
@@ -59,27 +65,6 @@ const features = [
   },
 ];
 
-const steps = [
-  {
-    step: "01",
-    title: "Find the right specialist",
-    description:
-      "Search by specialty, location and availability, with verified profiles and transparent fees.",
-  },
-  {
-    step: "02",
-    title: "Book or start a video visit",
-    description:
-      "Pick a slot that fits, pay securely, and receive everything you need to join on time.",
-  },
-  {
-    step: "03",
-    title: "Keep the relationship going",
-    description:
-      "Return visits, notes and reminders live in your workspace so nothing gets lost.",
-  },
-];
-
 const roles = [
   {
     label: "Patients",
@@ -116,68 +101,22 @@ const roles = [
   },
 ];
 
-/** Marketing landing page — Server Component, no client data fetching. */
+/**
+ * Public homepage.
+ *
+ * Server Component shell composing focused client sections: the hero search,
+ * featured doctors, departments, live trust metrics and patient reviews all
+ * read from the Express API. Nothing on this page is fabricated data.
+ */
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
-      <Section className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="hero-grid pointer-events-none absolute inset-0 opacity-60"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-32 right-0 size-[28rem] rounded-full bg-care/20 blur-3xl"
-        />
-        <Container className="relative flex flex-col items-center gap-6 text-center">
-          <Badge variant="secondary" className="gap-1.5 px-3 py-1">
-            <span
-              aria-hidden="true"
-              className="size-1.5 rounded-full bg-success"
-            />
-            Now onboarding clinics and specialists
-          </Badge>
-
-          <h1 className="max-w-4xl font-heading text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            Healthcare, <span className="text-gradient">perfectly</span>{" "}
-            coordinated.
-          </h1>
-
-          <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            {siteConfig.description} Book in minutes, meet your specialist by
-            video, and keep every visit in one secure timeline.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Button asChild size="lg">
-              <Link href="/register">
-                Get started free
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link href="/login">Sign in</Link>
-            </Button>
-          </div>
-
-          <dl className="mt-6 grid w-full max-w-2xl grid-cols-3 gap-4 text-center">
-            {[
-              { value: "24/7", label: "Booking access" },
-              { value: "3 roles", label: "Purpose-built spaces" },
-              { value: "<2 min", label: "Average booking" },
-            ].map((stat) => (
-              <div key={stat.label} className="space-y-1">
-                <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
-                  {stat.value}
-                </dd>
-                <dd className="text-xs text-muted-foreground">{stat.label}</dd>
-              </div>
-            ))}
-          </dl>
-        </Container>
-      </Section>
+      <HomeHero />
+      <FeaturedDoctors />
+      <DepartmentsSection />
+      <HowItWorks />
+      <TrustMetrics />
+      <Testimonials />
 
       {/* Features */}
       <Section className="border-t bg-muted/20">
@@ -215,41 +154,8 @@ export default function HomePage() {
         </Container>
       </Section>
 
-      {/* How it works */}
-      <Section id="how-it-works" className="scroll-mt-24">
-        <Container className="space-y-10">
-          <div className="mx-auto max-w-2xl space-y-3 text-center">
-            <Badge variant="outline">How it works</Badge>
-            <h2 className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              From search to follow-up in three steps
-            </h2>
-          </div>
-
-          <ol className="grid gap-6 md:grid-cols-3">
-            {steps.map((item) => (
-              <li
-                key={item.step}
-                id={item.step === "01" ? "specialists" : undefined}
-                className="scroll-mt-24 space-y-3"
-              >
-                <span className="font-heading text-sm font-semibold text-primary">
-                  {item.step}
-                </span>
-                <div className="h-px w-full bg-border" />
-                <h3 className="font-heading text-lg font-semibold">
-                  {item.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {item.description}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </Section>
-
       {/* Roles */}
-      <Section id="clinics" className="scroll-mt-24 border-t bg-muted/20">
+      <Section className="border-t">
         <Container className="space-y-10">
           <div className="mx-auto max-w-2xl space-y-3 text-center">
             <Badge variant="outline">Who it&apos;s for</Badge>
@@ -294,9 +200,9 @@ export default function HomePage() {
       </Section>
 
       {/* CTA */}
-      <Section>
+      <Section className="border-t bg-muted/20">
         <Container>
-          <div className="relative overflow-hidden rounded-2xl bg-[oklch(0.32_0.09_220)] px-6 py-12 text-center text-primary-foreground sm:px-12 dark:bg-[oklch(0.22_0.06_230)]">
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0F766E] to-[#14B8A6] px-6 py-12 text-center text-white sm:px-12">
             <div
               aria-hidden="true"
               className="hero-grid pointer-events-none absolute inset-0 opacity-25"
@@ -305,7 +211,7 @@ export default function HomePage() {
               <h2 className="mx-auto max-w-2xl font-heading text-3xl font-semibold tracking-tight text-balance">
                 Ready to coordinate care the modern way?
               </h2>
-              <p className="mx-auto max-w-xl text-sm leading-relaxed text-primary-foreground/75 sm:text-base">
+              <p className="mx-auto max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
                 Create a patient account in under a minute, or set up your
                 clinic workspace and publish your first schedule today.
               </p>
@@ -320,7 +226,7 @@ export default function HomePage() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="border-white/25 bg-white/10 text-primary-foreground hover:bg-white/20"
+                  className="border-white/30 bg-white/10 text-white hover:bg-white/20"
                 >
                   <Link href="/pricing">View pricing</Link>
                 </Button>

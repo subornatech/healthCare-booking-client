@@ -98,20 +98,27 @@ export function PublicFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 border-t pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {year} {siteConfig.name}. All rights reserved.
+        <div className="space-y-3 border-t pt-6 text-xs text-muted-foreground">
+          <p className="max-w-3xl leading-relaxed">
+            CareSync supports appointment booking and telehealth coordination.
+            It is not an emergency service — if you need urgent medical help,
+            contact your local emergency services or go to the nearest
+            emergency department.
           </p>
-          <p>
-            API status:{" "}
-            <span className="text-success">operational</span> ·{" "}
-            <a
-              href={env.apiBaseUrl}
-              className="outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
-            >
-              {env.apiBaseUrl}
-            </a>
-          </p>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              © {year} {siteConfig.name}. All rights reserved.
+            </p>
+            <p>
+              Public API:{" "}
+              <a
+                href={env.apiBaseUrl}
+                className="outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                {env.apiBaseUrl}
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

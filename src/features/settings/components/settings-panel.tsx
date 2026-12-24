@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { KeyRound, Loader2, Palette, ShieldCheck, UserRound } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
@@ -125,6 +126,12 @@ export function SettingsPanel() {
               Roles shown here are for navigation only. The API re-checks your
               permissions on every protected request.
             </p>
+            <Button asChild variant="outline">
+              <Link href="/profile">
+                <UserRound aria-hidden="true" />
+                Edit profile and photo
+              </Link>
+            </Button>
           </CardContent>
         </Card>
       </TabsContent>

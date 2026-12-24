@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Sparkles,
   Stethoscope,
+  UserRound,
   Users,
 } from "lucide-react";
 import type { AppRole } from "@/types/domain";
@@ -30,6 +31,12 @@ export type NavItem = {
  * their entries here as they are implemented.
  */
 export const publicNavigation: NavItem[] = [
+  {
+    label: "Find Doctors",
+    href: "/doctors",
+    description: "Search verified specialists",
+    icon: Stethoscope,
+  },
   {
     label: "Pricing",
     href: "/pricing",
@@ -65,7 +72,7 @@ export const mainNavigation: NavItem[] = [
   },
   {
     label: "Find Specialists",
-    href: "/#specialists",
+    href: "/doctors",
     description: "Search verified clinicians",
     icon: Stethoscope,
   },
@@ -102,13 +109,13 @@ export const secondaryNavigation: NavItem[] = [
 export const patientNavigation: NavItem[] = [
   {
     label: "Overview",
-    href: "/dashboard/patient",
+    href: "/patient/dashboard",
     description: "Your care at a glance",
     icon: LayoutDashboard,
   },
   {
     label: "Appointments",
-    href: "/dashboard/patient/appointments",
+    href: "/patient/appointments",
     description: "Manage upcoming visits",
     icon: CalendarDays,
   },
@@ -117,13 +124,13 @@ export const patientNavigation: NavItem[] = [
 export const operatorNavigation: NavItem[] = [
   {
     label: "Overview",
-    href: "/dashboard/operator",
+    href: "/operator/dashboard",
     description: "Clinic performance",
     icon: LayoutDashboard,
   },
   {
-    label: "Appointments",
-    href: "/dashboard/operator/appointments",
+    label: "Schedule Queue",
+    href: "/operator/schedule",
     description: "Coordinate schedules",
     icon: CalendarDays,
   },
@@ -132,13 +139,19 @@ export const operatorNavigation: NavItem[] = [
 export const adminNavigation: NavItem[] = [
   {
     label: "Overview",
-    href: "/dashboard/admin",
+    href: "/admin/dashboard",
     description: "Platform health",
     icon: LayoutDashboard,
   },
   {
+    label: "Appointments",
+    href: "/admin/appointments",
+    description: "Platform-wide bookings",
+    icon: CalendarDays,
+  },
+  {
     label: "Users",
-    href: "/dashboard/admin/users",
+    href: "/admin/users",
     description: "Manage accounts",
     icon: Users,
   },
@@ -152,6 +165,12 @@ export const dashboardNavigation: Record<AppRole, NavItem[]> = {
 
 /** Shared account links shown under every role's navigation. */
 export const dashboardUtilityNavigation: NavItem[] = [
+  {
+    label: "My Profile",
+    href: "/profile",
+    description: "Personal details and profile photo",
+    icon: UserRound,
+  },
   {
     label: "Settings",
     href: "/settings",
