@@ -9,18 +9,18 @@ export const ROUTES = {
   register: "/register",
   forgotPassword: "/forgot-password",
   dashboard: "/dashboard",
-  patientDashboard: "/dashboard/patient",
-  operatorDashboard: "/dashboard/operator",
-  adminDashboard: "/dashboard/admin",
+  patientDashboard: "/patient/dashboard",
+  operatorDashboard: "/operator/dashboard",
+  adminDashboard: "/admin/dashboard",
   account: "/account",
   notFound: "/404",
 } as const;
 
 /** Route the user is sent to after authenticating, by role. */
 export const ROLE_HOME_ROUTES = {
-  USER: "/dashboard/patient",
-  OPERATOR: "/dashboard/operator",
-  ADMIN: "/dashboard/admin",
+  USER: "/patient/dashboard",
+  OPERATOR: "/operator/dashboard",
+  ADMIN: "/admin/dashboard",
 } as const;
 
 export const AUTH_ROUTES = {

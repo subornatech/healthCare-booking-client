@@ -2,7 +2,7 @@ import { env } from "@/config/env";
 
 export const siteConfig = {
   name: "CareSync",
-  tagline: "Healthcare, perfectly coordinated.",
+  tagline: "Your Health. Our Priority.",
   description:
     "A secure healthcare specialist booking and telehealth platform for patients, operators, and administrators.",
   url: env.appUrl,

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { ChevronRight, LogOut } from "lucide-react";
 import { Fragment } from "react";
 import { Button } from "@/components/ui/button";
@@ -25,24 +25,40 @@ import { Spinner } from "@/components/ui/spinner";
 import { Logo } from "@/components/design/logo";
 import { RoleBadge } from "@/components/design/role-badge";
 import { ThemeToggle } from "@/components/design/theme-toggle";
-import { UserMenu } from "@/components/design/user-menu";
+import { UserMenu } from "@/components/shared/navbar/UserMenu";
 import {
   dashboardNavigation,
   dashboardUtilityNavigation,
 } from "@/config/navigation";
-import { useToast } from "@/hooks/use-toast";
 import { useSessionContext } from "@/features/auth/session/session-provider";
-import { authService } from "@/features/auth/api/auth.service";
-import { getQueryClient } from "@/lib/query/client";
-import { getRoleLabel } from "@/lib/rbac";
+import { useSignOut } from "@/features/auth/session/use-sign-out";
+import { getRoleLabel, isRouteActive } from "@/lib/rbac";
 
-function isActivePath(pathname: string, href: string): boolean {
-  if (href === "/settings") return pathname === href || pathname.startsWith(`${href}/`);
-  return pathname === href || pathname.startsWith(`${href}/`);
+const ROLE_ROUTE_ROOTS = new Set(["patient", "operator", "admin"]);
+
+function formatCrumbLabel(segment: string): string {
+  if (segment === "dashboard") return "Overview";
+  return segment
+    .replace(/-/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
 }
 
 function Breadcrumbs({ pathname }: { pathname: string }) {
   const segments = pathname.split("/").filter(Boolean);
+  const first = segments[0] ?? "";
+
+  let base = "";
+  let crumbs: string[];
+
+  if (ROLE_ROUTE_ROOTS.has(first)) {
+    base = `/${first}`;
+    crumbs = segments.slice(1);
+  } else if (first === "dashboard") {
+    base = "/dashboard";
+    crumbs = segments.slice(1);
+  } else {
+    crumbs = segments;
+  }
 
   return (
     <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-1 md:flex">
@@ -52,11 +68,10 @@ function Breadcrumbs({ pathname }: { pathname: string }) {
       >
         Dashboard
       </Link>
-      {segments.slice(1).map((segment, index) => {
-        const isLast = index === segments.length - 2;
-        const label = segment
-          .replace(/-/g, " ")
-          .replace(/\b\w/g, (char) => char.toUpperCase());
+      {crumbs.map((segment, index) => {
+        const isLast = index === crumbs.length - 1;
+        const label = formatCrumbLabel(segment);
+        const href = `${base}/${crumbs.slice(0, index + 1).join("/")}`;
 
         return (
           <Fragment key={`${segment}-${index}`}>
@@ -67,7 +82,7 @@ function Breadcrumbs({ pathname }: { pathname: string }) {
               </span>
             ) : (
               <Link
-                href={`/${segments.slice(0, index + 2).join("/")}`}
+                href={href}
                 className="text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 {label}
@@ -89,9 +104,8 @@ function Breadcrumbs({ pathname }: { pathname: string }) {
  */
 export function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const router = useRouter();
-  const toast = useToast();
   const { role, isPending } = useSessionContext();
+  const { signOut, isSigningOut } = useSignOut();
 
   if (isPending) {
     return (
@@ -107,18 +121,6 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   }
 
   const items = role ? dashboardNavigation[role] : [];
-
-  const handleSignOut = async () => {
-    try {
-      await authService.signOut();
-      getQueryClient().clear();
-      toast.success("You have been signed out.");
-      router.replace("/login");
-      router.refresh();
-    } catch (error) {
-      toast.error(error);
-    }
-  };
 
   return (
     <SidebarProvider>
@@ -142,7 +144,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                 <SidebarMenuItem key={item.href}>
                   <SidebarMenuButton
                     asChild
-                    isActive={isActivePath(pathname, item.href)}
+                    isActive={isRouteActive(pathname, item.href)}
                     tooltip={item.label}
                   >
                     <Link href={item.href}>
@@ -162,7 +164,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                 <SidebarMenuItem key={item.href}>
                   <SidebarMenuButton
                     asChild
-                    isActive={isActivePath(pathname, item.href)}
+                    isActive={isRouteActive(pathname, item.href)}
                     tooltip={item.label}
                   >
                     <Link href={item.href}>
@@ -183,10 +185,15 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               variant="ghost"
               size="sm"
               className="flex-1 justify-start gap-2 text-muted-foreground"
-              onClick={() => void handleSignOut()}
+              disabled={isSigningOut}
+              onClick={() => void signOut()}
             >
-              <LogOut aria-hidden="true" />
-              <span>Sign out</span>
+              {isSigningOut ? (
+                <Spinner aria-hidden="true" />
+              ) : (
+                <LogOut aria-hidden="true" />
+              )}
+              <span>{isSigningOut ? "Logging out…" : "Logout"}</span>
             </Button>
           </div>
         </SidebarFooter>

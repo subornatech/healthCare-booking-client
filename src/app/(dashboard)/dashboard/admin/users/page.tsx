@@ -27,7 +27,7 @@ export default function AdminUsersPage() {
         description="Registered users will be listed here with their role, status and verification state."
         action={
           <Button asChild variant="outline" size="sm">
-            <Link href="/dashboard/admin">
+            <Link href="/admin/dashboard">
               Back to overview
               <ArrowRight aria-hidden="true" />
             </Link>

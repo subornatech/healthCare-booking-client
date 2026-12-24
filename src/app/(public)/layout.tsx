@@ -1,5 +1,5 @@
 import { PublicFooter } from "@/components/layout/public-footer";
-import { PublicHeader } from "@/components/layout/public-header";
+import { Navbar } from "@/components/shared/navbar/Navbar";
 
 /**
  * Public marketing shell: sticky header, main content, footer.
@@ -12,7 +12,7 @@ export default function PublicLayout({
 }) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <PublicHeader />
+      <Navbar />
       <main id="main" className="flex-1">
         {children}
       </main>

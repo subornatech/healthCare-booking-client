@@ -36,7 +36,7 @@ export default function OperatorDashboardPage() {
               </Link>
             </Button>
             <Button asChild>
-              <Link href="/dashboard/operator/appointments">
+              <Link href="/operator/schedule">
                 <CalendarDays aria-hidden="true" />
                 Today&apos;s schedule
               </Link>

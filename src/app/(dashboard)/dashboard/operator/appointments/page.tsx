@@ -27,7 +27,7 @@ export default function OperatorAppointmentsPage() {
         description="Once your clinicians publish availability, incoming bookings appear here for coordination."
         action={
           <Button asChild variant="outline" size="sm">
-            <Link href="/dashboard/operator">
+            <Link href="/operator/dashboard">
               Back to overview
               <ArrowRight aria-hidden="true" />
             </Link>

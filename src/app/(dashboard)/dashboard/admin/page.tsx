@@ -29,7 +29,7 @@ export default function AdminDashboardPage() {
         description={dashboardRoleDescriptions.ADMIN}
         actions={
           <Button asChild variant="outline">
-            <Link href="/dashboard/admin/users">
+            <Link href="/admin/users">
               <Users aria-hidden="true" />
               Manage users
             </Link>
